@@ -278,6 +278,9 @@ svg.ln{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;strok
 .s-tok.b .who{font-size:min(10.6cqi,128px);white-space:nowrap}
 .tok-main .who{font:400 clamp(52px,7.2vw,128px)/.95 Anton,sans-serif}
 .tok-main .st{font-size:1.15em;font-weight:500;max-width:32em;text-wrap:pretty}
+/* "Example N": a mono label on its own line above the description, led by a short rule */
+.st .ex{display:flex;align-items:center;gap:.7em;margin-bottom:.6em;font:700 .66em/1 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
+.st .ex::before{content:"";flex:none;width:2.4em;height:3px;background:currentColor}
 .pts{list-style:none;margin:0;padding:0;counter-reset:pt;display:grid;gap:.75em}
 .pts>li{counter-increment:pt;display:grid;grid-template-columns:2.6em minmax(0,1fr);align-items:start}
 .pts>li::before{content:counter(pt,decimal-leading-zero);display:grid;place-items:center;width:1.85em;height:1.5em;border-radius:5px;background:var(--fg);color:var(--bg);font:400 .9em/1 Anton,sans-serif;margin-top:.05em}
@@ -612,7 +615,7 @@ svg.ln{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;strok
   <div class="tok-body">
    <div class="tok-main">
     <div class="who">$20 plan, never maxed</div>
-    <p class="st">Example 1: Dev who usually doesn't hit the plan's token ceiling, who uses AI for daily work development, while also using AI at home for all kinds of personal projects.</p>
+    <p class="st"><span class="ex">Example 1</span>Dev who usually doesn't hit the plan's token ceiling, who uses AI for daily work development, while also using AI at home for all kinds of personal projects.</p>
     <ol class="pts">
      <li><div><span class="t">Micro-prompting</span></div></li>
      <li><div><span class="t">Enforces clear software engineering rules and closes the gaps.</span></div></li>
@@ -636,7 +639,7 @@ svg.ln{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;strok
   <div class="tok-body">
    <div class="tok-main">
     <div class="who">$100 plan, 24/7</div>
-    <p class="st">Example 2: burns tokens even in his sleep and develops his own personal project, fully utilizes the available token budget of Anthropic's $100 plan.</p>
+    <p class="st"><span class="ex">Example 2</span>Burns tokens even in his sleep and develops his own personal project, fully utilizes the available token budget of Anthropic's $100 plan.</p>
     <ol class="pts">
      <li><div><span class="t">Agentic workflow</span></div></li>
      <li><div><span class="t">The project is vibe coded, and is effectively AI slop</span></div></li>
