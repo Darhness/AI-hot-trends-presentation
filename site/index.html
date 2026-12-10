@@ -196,9 +196,9 @@ svg.ln{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;strok
 .mentions .yt-t{font-weight:500}
 .mentions .yt-t b{font-weight:700}
 
-/* hacking: honorable mentions, a room on fire (img/fine-bg.png): smoke brown, flame orange and yellow, ink outlines */
+/* hacking: honorable mentions, a room on fire (img/fine-bg.jpg): smoke brown, flame orange and yellow, ink outlines */
 .s-fine{background:#3a2419;color:#fff3dc;font-family:"IBM Plex Mono",monospace}
-.fire{position:absolute;inset:0;background:linear-gradient(180deg,#2b1a12e6 0%,#3a2419b3 38%,#3a2419cc 100%),url(img/fine-bg.png) center/cover no-repeat}
+.fire{position:absolute;inset:0;background:linear-gradient(180deg,#2b1a12e6 0%,#3a2419b3 38%,#3a2419cc 100%),url(img/fine-bg.jpg) center/cover no-repeat}
 .s-fine .in{position:relative;z-index:1}
 .s-fine h2{font:600 clamp(34px,4.8vw,80px)/1.05 "IBM Plex Mono",monospace;letter-spacing:-.03em;color:#ffcf3f;max-width:22ch;text-shadow:3px 3px 0 #1e120c,0 0 24px #ff8a1a66}
 .s-fine .stamp{color:#1e120c;background:#fff8e7;border:3px solid #1e120c;border-radius:18px;box-shadow:4px 4px 0 #1e120c}
@@ -855,6 +855,9 @@ const tokg=(()=>{
     total=0;t0=last=performance.now();raf=requestAnimationFrame(frame);
   };
 })();
+// a CSS background on a hidden slide is not fetched until that slide shows, and then loads behind its fade-in:
+// fetch and decode it up front, and keep the copy so the decoded picture stays ready
+const warm=['img/fine-bg.jpg'].map(src=>{const im=new Image();im.src=src;im.decode().catch(()=>{});return im});
 const el=document.getElementById('talk');
 const slides=[...el.querySelectorAll('.carousel-item')];
 const dots=document.getElementById('dots');
